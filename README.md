@@ -1,72 +1,78 @@
 <div align="center">
-✨ RenXUI Library ⁠v10.0⁠
-Thư viện giao diện người dùng (UI Library) hiện đại, mượt mà với hiệu ứng Spring Physics, Aurora Ambient và hỗ trợ đầy đủ Mobile & PC.
-
-
-
-
+RENXUI ⁠v10.0⁠
+Modern Roblox UI Library powered by shared Heartbeat Spring Physics, dynamic Aurora ambient lighting, and built-in Config & Interface managers.
+⁠v10.0⁠ · ⁠PC & Mobile Responsive⁠ · ⁠8 Exclusive Themes⁠ · ⁠Built-in Lucide Icons⁠
+Bắt đầu nhanh • Kiến trúc & Điểm mạnh • Tài liệu API • Save & Interface Manager • Lưu ý thực tế
 </div>
-🌟 Tính năng nổi bật
-￼ 🎨 8 Bộ Theme Độc Quyền: ⁠Aurora⁠, ⁠Ember⁠, ⁠Nebula⁠, ⁠Matcha⁠, ⁠Obsidian⁠, ⁠Void⁠, ⁠Sakura⁠, ⁠Glacier⁠ hỗ trợ đổi màu trực tiếp (Real-time).
-￼ 🌊 Chuyển động Vật lý (Spring Motor): Tích hợp bộ mô phỏng lò xo riêng biệt chạy trên một vòng lặp ⁠Heartbeat⁠ duy nhất, tối ưu hiệu năng tối đa.
-￼ 📱 Tự động Tương thích (Responsive): Tự động nhận diện thiết bị cảm ứng (Mobile) hoặc màn hình nhỏ để thu gọn giao diện (⁠Compact Mode⁠).
-￼ 🔍 Tìm kiếm Tức thì: Thanh tìm kiếm tích hợp sẵn giúp lọc nhanh các chức năng trong từng Tab.
-￼ 💾 Quản lý Cấu hình & Giao diện: Tích hợp sẵn ⁠SaveManager⁠ (lưu/tải/xóa/autoload config) và ⁠InterfaceManager⁠.
-￼ 🖼️ Hỗ trợ Lucide Icons: Tích hợp sẵn hàng trăm icon chuẩn Lucide, chỉ cần gọi bằng tên (ví dụ: ⁠"home"⁠, ⁠"settings"⁠, ⁠"sword"⁠).
-🚀 Bắt đầu nhanh (Quick Start)
-Dưới đây là đoạn mã mẫu đầy đủ để khởi tạo cửa sổ, tạo Tab, thêm các thành phần và thiết lập hệ thống lưu cấu hình:
-📚 Tài liệu API Chi tiết
-1. Window (Cửa sổ chính)
-Khởi tạo cửa sổ chính của giao diện (chỉ được tạo 1 cửa sổ duy nhất tại một thời điểm).
-Các phương thức của Window:
-￼ ⁠Window:AddTab({ Title = "Tên Tab", Icon = "home" })⁠ — Thêm một tab mới vào thanh Dock bên trái.
-￼ ⁠Window:SelectTab(tabOrIndex)⁠ — Chuyển sang tab chỉ định.
-￼ ⁠Window:Toggle(bool)⁠ — Ẩn hoặc hiện giao diện.
-￼ ⁠Window:Minimize(bool)⁠ — Thu gọn cửa sổ chỉ còn thanh tiêu đề.
-￼ ⁠Window:Maximize(bool)⁠ — Phóng to toàn màn hình hoặc khôi phục kích thước.
-￼ ⁠Window:SetTitle(text)⁠ / ⁠Window:SetSubTitle(text)⁠ — Cập nhật tiêu đề.
-￼ ⁠Library:Destroy()⁠ — Hủy hoàn toàn UI, ngắt mọi kết nối tín hiệu và hiệu ứng Blur.
-2. Cấu trúc Bố cục (Layout)
-⁠Section⁠ (Nhóm chức năng)
-⁠Paragraph⁠, ⁠Label⁠ & ⁠Divider⁠
-3. Các Thành phần Tương tác (Elements)
-🔘 Button (Nút bấm)
-Hỗ trợ ⁠Style = "Primary"⁠ để tô màu Gradient nổi bật.
-🔀 Toggle (Công tắc)
-🎚️ Slider (Thanh trượt)
-Hỗ trợ kéo thả mượt mà và nhập trực tiếp số vào ô bên phải.
-⌨️ Input / Textbox (Ô nhập liệu)
-📋 Dropdown (Danh sách chọn)
-Tự động bật thanh tìm kiếm nếu danh sách có nhiều hơn 8 mục (hoặc ép buộc qua ⁠Search = true⁠).
-🎹 Keybind (Phím tắt)
-Hỗ trợ 3 chế độ hoạt động: ⁠Toggle⁠, ⁠Hold⁠, và ⁠Always⁠.
-🎨 Colorpicker (Bảng chọn màu)
-Hỗ trợ bảng màu HSV, thanh Hue, thanh độ trong suốt (Transparency), mã HEX, RGB và 12 màu mẫu có sẵn.
-📊 ProgressBar (Thanh tiến trình)
-4. Thông báo & Hộp thoại (Notifications & Dialogs)
-🔔 Notify (Thông báo góc màn hình)
-Các loại (⁠Type⁠): ⁠"Info"⁠, ⁠"Success"⁠, ⁠"Warning"⁠, ⁠"Error"⁠.
-💬 Dialog (Hộp thoại xác nhận)
-🎨 Danh sách Theme & Tùy biến
-Bạn có thể thay đổi giao diện trực tiếp bằng code bất kỳ lúc nào:
-Tên Theme
-Phong cách màu sắc
-Aurora
-Xanh ngọc & Tím chàm trên nền tối sâu (Mặc định)
-Ember
-Cam rực & Hồng cánh sen ấm áp
-Nebula
-Tím tinh vân & Hồng Neon
-Matcha
-Xanh lá mạ & Ngọc bích dịu mắt
-Obsidian
-Vàng hổ phách & Cam trên nền đen tuyền
-Void
-Xanh Cyan & Xanh dương trên nền đen OLED
-Sakura
-Giao diện sáng (Light Mode) Hồng hoa anh đào
-Glacier
-Giao diện sáng (Light Mode) Xanh băng tuyết
+🚀 Bắt đầu nhanh
+⚡ Kiến trúc & Điểm mạnh
+Tính năng
+Chi tiết triển khai trong RenXUI
+Shared Spring Motor
+Tất cả hiệu ứng lò xo chạy chung qua một kết nối RunService.Heartbeat duy nhất và tự ngắt khi rảnh, giảm áp lực vòng lặp.
+Single-Window Guard
+Tự động hủy instance cũ nếu tồn tại trên getgenv().RenXUI hoặc ScreenGui cũ để tránh chồng giao diện khi re-execute.
+Mobile & Viewport Adapt
+Tự động nhận diện TouchEnabled hoặc màn hình hẹp (< 760px) để bật chế độ gọn (Compact) và điều chỉnh kích thước phù hợp.
+Live Search & Overlay Lock
+Lọc trực tiếp các phần tử trong tab hiện tại; tự đóng dropdown/tooltip khi cuộn trang, kéo hoặc resize cửa sổ.
+Error-Safe Callbacks
+Mọi callback đều đi qua SafeCallback (pcall), tự động gửi Notify loại Error nếu có lỗi runtime thay vì làm đứng script.
 
-🔗 Truy xuất giá trị thông qua ⁠Library.Options⁠
-Mọi thành phần được gán ⁠Flag⁠ đều có thể đọc hoặc thay đổi giá trị từ bất kỳ đâu trong script:
+📖 Tài liệu API
+1. Window
+Thuộc tính / Phương thức
+Kiểu
+Mô tả
+Window:AddTab(cfg)
+string | table
+Tạo tab mới ({ Title, Icon }). Tab đầu tiên được tự động chọn.
+Window:SelectTab(tabOrIndex)
+Tab | number
+Chuyển sang tab theo index hoặc object tab.
+Window:Toggle(state?)
+boolean?
+Ẩn/hiện toàn bộ Root và đồng bộ BlurEffect.
+Window:Minimize(state?)
+boolean?
+Thu gọn cửa sổ về chiều cao thanh header.
+Window:Maximize(state?)
+boolean?
+Phóng to toàn màn hình hoặc trả về kích thước cũ.
+Window:SetTitle(text)
+string
+Đổi tiêu đề cửa sổ.
+Window:SetSubTitle(text)
+string
+Đổi phụ đề cửa sổ (truyền "" để ẩn).
+Window:Dialog(cfg)
+table
+Mở modal dialog { Title, Content, Width, Buttons }.
+Library:Destroy()
+function
+Dọn dẹp GUI, Blur, signals, motors và giải phóng getgenv().RenXUI.
+Library:OnUnload(fn)
+function
+Đăng ký callback chạy ngay khi Library:Destroy() được gọi.
+
+2. Layout & Bố cục
+3. Elements
+Hầu hết element hỗ trợ gọi theo 2 cách:
+￼ Có Flag (để lưu config & truy cập ⁠Library.Options[flag]⁠): ⁠Section:AddToggle("FlagName", { ... })⁠
+￼ Không Flag: ⁠Section:AddToggle({ ... })⁠
+Button
+Toggle
+Slider
+Input (alias: ⁠AddTextbox⁠)
+Dropdown (alias: ⁠AddMultiDropdown⁠)
+Keybind
+Colorpicker (alias: ⁠AddColorPicker⁠)
+ProgressBar
+4. Notifications & Theme API
+8 Theme có sẵn: ⁠Aurora⁠, ⁠Ember⁠, ⁠Nebula⁠, ⁠Matcha⁠, ⁠Obsidian⁠, ⁠Void⁠, ⁠Sakura⁠, ⁠Glacier⁠.
+💾 SaveManager & InterfaceManager
+Cả hai manager đều yêu cầu executor có hỗ trợ file system (⁠writefile⁠, ⁠readfile⁠, ⁠isfile⁠, ⁠isfolder⁠, ⁠makefolder⁠, ⁠listfiles⁠, ⁠delfile⁠).
+⚠️ Lưu ý thực tế
+￼ Đặt ⁠Flag⁠ cho element cần lưu config: Các element không có ⁠Flag⁠ sẽ không được ⁠SaveManager⁠ ghi vào ⁠.json⁠.
+￼ Chế độ ⁠Always⁠ của ⁠Keybind⁠: ⁠Key:GetState()⁠ luôn trả về ⁠true⁠, trong khi nhấn đúng phím gán sẽ vẫn gọi ⁠Callback(true)⁠.
+￼ Khi executor thiếu file system: ⁠InterfaceManager⁠ và ⁠SaveManager⁠ vẫn dựng giao diện bình thường nhưng sẽ bỏ qua việc đọc/ghi file trên đĩa.
