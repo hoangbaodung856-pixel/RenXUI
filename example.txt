@@ -1,0 +1,465 @@
+local Library = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/hoangbaodung856-pixel/Scr/refs/heads/main/uitesst.txt"
+))()
+
+local Window = Library:CreateWindow({
+    Title = "RenXUI",
+    SubTitle = "Full Feature Showcase",
+    Theme = "Aurora",
+    MinimizeKey = Enum.KeyCode.RightShift,
+    PerformanceMode = "Auto",
+    Transparency = 0.08,
+    Ambient = true,
+})
+
+local SaveManager = Library.SaveManager
+local InterfaceManager = Library.InterfaceManager
+
+SaveManager:SetLibrary(Library)
+SaveManager:SetFolder("RenXUI")
+SaveManager:IgnoreThemeSettings()
+
+InterfaceManager:SetLibrary(Library)
+InterfaceManager:SetFolder("RenXUI")
+
+local Home = Window:AddTab({
+    Title = "Home",
+    Icon = "house",
+})
+
+local Welcome = Home:AddSection("Welcome")
+
+Welcome:AddParagraph({
+    Title = "RenXUI Showcase",
+    Content = "This script demonstrates the components and built-in systems of RenXUI.",
+})
+
+Welcome:AddLabel("Version: " .. Library.Version)
+Welcome:AddLabel("Developer: RenXUI")
+Welcome:AddDivider()
+
+Welcome:AddButton({
+    Title = "Test Notification",
+    Description = "Show a success notification.",
+    Icon = "bell",
+    Callback = function()
+        Library:Notify({
+            Title = "RenXUI",
+            Content = "Notification system is working!",
+            SubContent = "This is a test notification.",
+            Duration = 4,
+            Type = "Success",
+        })
+    end,
+})
+
+Welcome:AddButton({
+    Title = "Test Dialog",
+    Description = "Open a dialog with multiple actions.",
+    Icon = "message-square",
+    Callback = function()
+        Window:Dialog({
+            Title = "RenXUI Dialog",
+            Content = "Choose an action to test the dialog system.",
+            Buttons = {
+                {
+                    Title = "Cancel",
+                    Callback = function()
+                        Library:Notify({
+                            Title = "Dialog",
+                            Content = "Cancelled.",
+                            Type = "Warning",
+                            Duration = 3,
+                        })
+                    end,
+                },
+                {
+                    Title = "Confirm",
+                    Primary = true,
+                    Callback = function()
+                        Library:Notify({
+                            Title = "Dialog",
+                            Content = "Confirmed successfully!",
+                            Type = "Success",
+                            Duration = 3,
+                        })
+                    end,
+                },
+            },
+        })
+    end,
+})
+
+local Components = Window:AddTab({
+    Title = "Components",
+    Icon = "component",
+})
+
+local ButtonSection = Components:AddSection("Buttons")
+
+ButtonSection:AddButton({
+    Title = "Normal Button",
+    Description = "Test a normal button.",
+    Callback = function()
+        print("[RenXUI] Normal button clicked")
+    end,
+})
+
+ButtonSection:AddButton({
+    Title = "Primary Button",
+    Description = "Test primary button style.",
+    Style = "Primary",
+    Icon = "check",
+    Callback = function()
+        print("[RenXUI] Primary button clicked")
+    end,
+})
+
+ButtonSection:AddButton({
+    Title = "Danger Button",
+    Description = "Test danger button style.",
+    Style = "Danger",
+    Icon = "trash",
+    Callback = function()
+        print("[RenXUI] Danger button clicked")
+    end,
+})
+
+local ToggleSection = Components:AddSection("Toggles")
+
+ToggleSection:AddToggle("DemoToggle", {
+    Title = "Basic Toggle",
+    Description = "Enable or disable a test option.",
+    Default = false,
+    Callback = function(value)
+        print("[RenXUI] Toggle:", value)
+    end,
+})
+
+ToggleSection:AddToggle("DemoToggleDefault", {
+    Title = "Default Enabled",
+    Description = "This toggle starts enabled.",
+    Default = true,
+    Callback = function(value)
+        print("[RenXUI] Default toggle:", value)
+    end,
+})
+
+local SliderSection = Components:AddSection("Sliders")
+
+SliderSection:AddSlider("DemoSlider", {
+    Title = "Number Slider",
+    Description = "Test slider with integer values.",
+    Min = 0,
+    Max = 100,
+    Default = 50,
+    Increment = 1,
+    Suffix = "%",
+    Callback = function(value)
+        print("[RenXUI] Slider:", value)
+    end,
+})
+
+SliderSection:AddSlider("DemoDecimalSlider", {
+    Title = "Decimal Slider",
+    Min = 0,
+    Max = 10,
+    Default = 5,
+    Increment = 0.1,
+    Rounding = 1,
+    Callback = function(value)
+        print("[RenXUI] Decimal slider:", value)
+    end,
+})
+
+local InputSection = Components:AddSection("Inputs")
+
+InputSection:AddInput("DemoInput", {
+    Title = "Text Input",
+    Description = "Test text input.",
+    Placeholder = "Enter something...",
+    Default = "",
+    MaxLength = 50,
+    Callback = function(value)
+        print("[RenXUI] Input:", value)
+    end,
+})
+
+InputSection:AddInput("DemoNumericInput", {
+    Title = "Numeric Input",
+    Description = "Only numeric characters are accepted.",
+    Placeholder = "Enter a number...",
+    Numeric = true,
+    Default = "123",
+    Finished = true,
+    Callback = function(value)
+        print("[RenXUI] Numeric input:", value)
+    end,
+})
+
+local DropdownSection = Components:AddSection("Dropdowns")
+
+DropdownSection:AddDropdown("DemoDropdown", {
+    Title = "Single Dropdown",
+    Description = "Select one option.",
+    Values = {
+        "Option 1",
+        "Option 2",
+        "Option 3",
+        "Option 4",
+    },
+    Default = "Option 1",
+    Callback = function(value)
+        print("[RenXUI] Dropdown:", value)
+    end,
+})
+
+DropdownSection:AddDropdown("DemoMultiDropdown", {
+    Title = "Multi Dropdown",
+    Description = "Select multiple options.",
+    Values = {
+        "Apple",
+        "Banana",
+        "Orange",
+        "Mango",
+        "Grape",
+    },
+    Multi = true,
+    Default = {
+        "Apple",
+        "Mango",
+    },
+    Callback = function(value)
+        print("[RenXUI] Multi Dropdown:", value)
+    end,
+})
+
+DropdownSection:AddDropdown("DemoSearchDropdown", {
+    Title = "Search Dropdown",
+    Description = "Test dropdown search.",
+    Values = {
+        "Alpha", "Bravo", "Charlie", "Delta",
+        "Echo", "Foxtrot", "Golf", "Hotel",
+        "India", "Juliet", "Kilo", "Lima",
+    },
+    Search = true,
+    MaxVisible = 5,
+    Placeholder = "Choose an item...",
+    Callback = function(value)
+        print("[RenXUI] Search dropdown:", value)
+    end,
+})
+
+local Advanced = Window:AddTab({
+    Title = "Advanced",
+    Icon = "sliders-horizontal",
+})
+
+local KeySection = Advanced:AddSection("Keybinds")
+
+KeySection:AddKeybind("DemoKeybind", {
+    Title = "Toggle Keybind",
+    Description = "Press the assigned key to activate.",
+    Default = "G",
+    Mode = "Toggle",
+    Callback = function(state)
+        print("[RenXUI] Keybind state:", state)
+    end,
+})
+
+KeySection:AddKeybind("DemoHoldKeybind", {
+    Title = "Hold Keybind",
+    Default = "H",
+    Mode = "Hold",
+    Callback = function(state)
+        print("[RenXUI] Hold key:", state)
+    end,
+})
+
+KeySection:AddKeybind("DemoAlwaysKeybind", {
+    Title = "Always Keybind",
+    Default = "J",
+    Mode = "Always",
+    Callback = function(state)
+        print("[RenXUI] Always key:", state)
+    end,
+})
+
+local ColorSection = Advanced:AddSection("Colorpickers")
+
+ColorSection:AddColorpicker("DemoColor", {
+    Title = "Color Picker",
+    Description = "Test color selection and presets.",
+    Default = Color3.fromRGB(45, 212, 191),
+    Callback = function(color, transparency)
+        print("[RenXUI] Color:", color, transparency)
+    end,
+})
+
+ColorSection:AddColorpicker("DemoColorTransparency", {
+    Title = "Color With Transparency",
+    Default = Color3.fromRGB(129, 140, 248),
+    Transparency = 0.2,
+    Callback = function(color, transparency)
+        print("[RenXUI] Color transparency:", transparency)
+    end,
+})
+
+local ProgressSection = Advanced:AddSection("Progress Bars")
+
+ProgressSection:AddProgressBar("DemoProgress", {
+    Title = "Progress Test",
+    Description = "Test progress bar rendering.",
+    Default = 65,
+})
+
+ProgressSection:AddButton({
+    Title = "Set Progress 25%",
+    Callback = function()
+        Library.Options.DemoProgress:SetValue(25)
+    end,
+})
+
+ProgressSection:AddButton({
+    Title = "Set Progress 75%",
+    Callback = function()
+        Library.Options.DemoProgress:SetValue(75)
+    end,
+})
+
+ProgressSection:AddButton({
+    Title = "Set Progress 100%",
+    Callback = function()
+        Library.Options.DemoProgress:SetValue(100)
+    end,
+})
+
+local InterfaceTab = Window:AddTab({
+    Title = "Interface",
+    Icon = "palette",
+})
+
+InterfaceManager:BuildInterfaceSection(InterfaceTab)
+
+local ConfigTab = Window:AddTab({
+    Title = "Configs",
+    Icon = "folder",
+})
+
+SaveManager:BuildConfigSection(ConfigTab)
+
+local APITab = Window:AddTab({
+    Title = "API Test",
+    Icon = "terminal",
+})
+
+local APISection = APITab:AddSection("Library API")
+
+APISection:AddButton({
+    Title = "Run SelfTest",
+    Description = "Run RenXUI internal component and cleanup tests.",
+    Style = "Primary",
+    Callback = function()
+        local report = Library:SelfTest(15)
+
+        print("========== RENXUI SELF TEST ==========")
+        print("Passed:", report.passed)
+        print("Failed:", report.failed)
+
+        for _, err in ipairs(report.errors) do
+            warn("[RenXUI SelfTest]", err)
+        end
+
+        print("======================================")
+    end,
+})
+
+APISection:AddButton({
+    Title = "Show Library Stats",
+    Description = "Print current connection, motor and scope statistics.",
+    Callback = function()
+        local stats = Library:GetStats()
+
+        print("========== RENXUI STATS ==========")
+
+        for name, value in pairs(stats) do
+            print(name, value)
+        end
+
+        print("==================================")
+
+        Library:Notify({
+            Title = "Library Stats",
+            Content = "Statistics printed to the developer console.",
+            Duration = 4,
+            Type = "Info",
+        })
+    end,
+})
+
+APISection:AddButton({
+    Title = "Test Theme Switching",
+    Description = "Cycle through all built-in themes.",
+    Callback = function()
+        for _, theme in ipairs(Library.Themes) do
+            Library:SetTheme(theme)
+            task.wait(0.7)
+        end
+
+        Library:SetTheme("Aurora")
+
+        Library:Notify({
+            Title = "Theme Test",
+            Content = "All themes tested.",
+            Duration = 4,
+            Type = "Success",
+        })
+    end,
+})
+
+APISection:AddButton({
+    Title = "Test Performance Mode",
+    Description = "Enable and disable performance mode.",
+    Callback = function()
+        Library:SetPerformanceMode(true)
+        task.wait(2)
+        Library:SetPerformanceMode(false)
+
+        Library:Notify({
+            Title = "Performance Test",
+            Content = "Performance mode test completed.",
+            Duration = 4,
+            Type = "Success",
+        })
+    end,
+})
+
+APISection:AddButton({
+    Title = "Test Alpha",
+    Description = "Test window transparency.",
+    Callback = function()
+        Library:SetAlpha(0.3)
+        task.wait(1)
+        Library:SetAlpha(0.08)
+    end,
+})
+
+APISection:AddButton({
+    Title = "Test Blur",
+    Description = "Toggle background blur.",
+    Callback = function()
+        Library:SetBlur(true)
+        task.wait(2)
+        Library:SetBlur(false)
+    end,
+})
+
+SaveManager:LoadAutoloadConfig()
+
+Library:Notify({
+    Title = "RenXUI",
+    Content = "Full feature showcase loaded successfully!",
+    SubContent = "Use RightShift to minimize or restore the interface.",
+    Duration = 6,
+    Type = "Success",
+})
